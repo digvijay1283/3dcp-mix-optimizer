@@ -2,8 +2,8 @@
 
 from typing import Iterator
 
-GEMINI_MODEL = "gemini-2.0-flash"
-GEMINI_LABEL = "Gemini 2.0 Flash"
+GEMINI_MODEL = "gemini-2.5-flash"
+GEMINI_LABEL = "Gemini 2.5 Flash"
 
 QUICK_PROMPTS = {
     "Diagnose extrudability": "Diagnose whether this mix is extrudable and pumpable. Check flow spread, nozzle choking and yield stress.",
@@ -113,7 +113,7 @@ def stream_reply(row: dict, history: list, question: str, api_key: str | None) -
             for m in history
         ]
         contents.append(types.Content(role="user", parts=[types.Part(text=question)]))
-        models_to_try = [GEMINI_MODEL, "gemini-1.5-flash"]
+        models_to_try = [GEMINI_MODEL, "gemini-3.5-flash", "gemini-flash-latest", "gemini-3.8-flash"]
         last_exc = None
         for m_name in models_to_try:
             try:
